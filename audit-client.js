@@ -183,11 +183,12 @@ window.RTL = { audit, RULES };
 
 (function () {
   var SCRAPE = "https://api.context.dev/v1/web/scrape";
-  var KEY = "ctxt_secret_4348b1874adf432cb6110d3a66d90d85";
+  /* No key in the page: Context.dev allows keyless reads (a daily quota, and
+     no css format), which is why the stylesheets are fetched one by one. */
   async function scrape(target) {
     const r = await fetch(SCRAPE, {
       method: "POST",
-      headers: { "content-type": "application/json", authorization: "Bearer " + KEY },
+      headers: { "content-type": "application/json" },
       body: JSON.stringify({ url: target, formats: { html: true } }),
     });
     const j = await r.json().catch(() => ({}));
