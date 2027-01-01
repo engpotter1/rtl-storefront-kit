@@ -6,10 +6,6 @@ const { audit } = require("./checks.js");
 const MAX_CSS = 3;
 const MAX_CSS_BYTES = 200 * 1024;
 
-function bad(res, code, msg) {
-  res.status(code).json({ ok: false, error: msg });
-}
-
 function isPrivateHost(host) {
   return /^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.|\[?::1\]?)/i.test(host)
     || /^172\.(1[6-9]|2\d|3[01])\./.test(host)
@@ -40,6 +36,7 @@ exports.handler = async (event) => {
   if (isPrivateHost(target.hostname)) return bad(400, "That address is not reachable from here.");
 
   let html = "";
+  let base = target.toString();
   try {
     const r = await fetch("https://api.context.dev/v1/web/scrape", {
       method: "POST",
@@ -47,12 +44,17 @@ exports.handler = async (event) => {
       body: JSON.stringify({ url: target.toString(), formats: { html: true } }),
     });
     const j = await r.json();
-    if (!r.ok) return bad(res, 502, j && j.error ? String(j.error) : `Context.dev returned ${r.status}`);
+    if (!r.ok) return bad(502, j && j.error ? String(j.error) : `Context.dev returned ${r.status}`);
     html = (j && j.html && j.html.data) || "";
+    /* Context.dev reports the URL it actually landed on. A bare domain usually
+       redirects (raneen.com -> www.raneen.com/ar/), and the stylesheets live on
+       the host it landed on, so use that host for the same-origin test. */
+    if (j && typeof j.url === "string" && j.url) base = j.url;
   } catch (e) {
-    return bad(res, 502, "Could not fetch that page.");
+    return bad(502, "Could not fetch that page.");
   }
-  if (!html) return bad(res, 422, "The page came back empty.");
+  const site = (() => { try { return new URL(base); } catch (e) { return target; } })();
+  if (!html) return bad(422, "The page came back empty.");
 
   /* Pull same-origin stylesheets so the scan sees real CSS, not just inline blocks. */
   const links = [...html.matchAll(/<link\b[^>]*rel=["']?stylesheet[^>]*>/gi)]
@@ -63,7 +65,7 @@ exports.handler = async (event) => {
   for (const href of links) {
     try {
       const u = new URL(href, target);
-      if (u.origin !== target.origin) continue;
+      if (u.origin !== site.origin) continue;
       const cr = await fetch(u.toString(), { headers: { "user-agent": "rtl-audit/1.0" } });
       if (!cr.ok) continue;
       const text = (await cr.text()).slice(0, MAX_CSS_BYTES);
@@ -74,7 +76,7 @@ exports.handler = async (event) => {
     ? html.replace("</head>", `<style>${cssParts.join("\n")}</style></head>`)
     : html;
 
-  const result = audit(withCss, target.toString());
+  const result = audit(withCss, site.toString());
   result.stylesheets = links.length;
   return send(200, { ok: true, ...result });
 };
