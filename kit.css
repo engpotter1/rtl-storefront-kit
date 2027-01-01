@@ -176,3 +176,98 @@ body{padding-block-end:76px}
 .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+
+/* ==========================================================================
+   13. Motion + graphic layer  (RTL Storefront Kit)
+   Everything here is CSS-only, transform/opacity only, and switches off
+   completely under prefers-reduced-motion. No canvas, no libraries, no
+   extra bytes on the network beyond this block.
+   ========================================================================== */
+
+/* --- the moving background: steam rising off a cup, and the rim of a cup --- */
+.bg{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; background:
+  radial-gradient(120% 80% at 100% 0%, #fdf8f0 0%, #f7efe2 45%, #f3e8d8 100%)}
+.bg i{position:absolute; display:block; border-radius:50%; filter:blur(40px); opacity:.55}
+.bg i:nth-child(1){width:52vmax; height:52vmax; inset-inline-start:-14vmax; inset-block-start:-10vmax;
+  background:radial-gradient(circle at 50% 50%, #e8d3b4 0%, rgba(232,211,180,0) 70%); animation:steam-a 34s ease-in-out infinite}
+.bg i:nth-child(2){width:44vmax; height:44vmax; inset-inline-end:-12vmax; inset-block-start:18vmax;
+  background:radial-gradient(circle at 50% 50%, #dcc3a0 0%, rgba(220,195,160,0) 70%); animation:steam-b 46s ease-in-out infinite}
+.bg i:nth-child(3){width:36vmax; height:36vmax; inset-inline-start:22vmax; inset-block-end:-16vmax;
+  background:radial-gradient(circle at 50% 50%, #efe0c8 0%, rgba(239,224,200,0) 70%); animation:steam-c 58s ease-in-out infinite}
+/* the cup rim: concentric rings, turning slowly like a cup on a wheel */
+.bg .rim{position:absolute; inset-inline-start:-6vmax; inset-block-end:-8vmax; width:64vmax; height:64vmax; border-radius:50%;
+  background:repeating-radial-gradient(circle at 50% 50%,
+    rgba(122,75,42,.09) 0 2px, rgba(122,75,42,0) 2px 26px);
+  animation:turn 120s linear infinite; opacity:.9}
+@keyframes steam-a{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}
+@keyframes steam-b{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-5vmax,-3vmax,0) scale(.94)}}
+@keyframes steam-c{0%,100%{transform:translate3d(0,0,0) scale(.96)}50%{transform:translate3d(-4vmax,-6vmax,0) scale(1.1)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@media(max-width:760px){
+  .bg i:nth-child(3){display:none}
+  .bg i{filter:blur(28px); opacity:.45}
+  .bg .rim{width:90vmax; height:90vmax; opacity:.55}
+}
+
+/* --- intro: one short beat on first load, then out of the way --- */
+.intro{position:fixed; inset:0; z-index:200; display:grid; place-items:center; background:#14110e; color:#f7f2ea;
+  transition:opacity .5s ease, visibility .5s}
+.intro.done{opacity:0; visibility:hidden}
+.intro-in{display:grid; justify-items:center; gap:14px; text-align:center}
+.intro-in{animation:mark-in .55s cubic-bezier(.2,.8,.2,1) both}
+.intro-mark{width:64px; height:64px; border-radius:18px; background:var(--accent); color:#fff; display:grid; place-items:center; font-size:26px; font-weight:700}
+.intro-name{font-size:var(--t-xl); font-weight:700}
+.intro-line{width:132px; height:2px; background:rgba(255,255,255,.18); overflow:hidden; border-radius:2px}
+.intro-line span{display:block; height:100%; width:100%; background:var(--gold); transform-origin:right; animation:fill .9s .1s cubic-bezier(.4,0,.2,1) both}
+.intro-sub{font-size:var(--t-xs); color:#b9ae9f}
+@keyframes mark-in{from{opacity:0; transform:scale(.7) rotate(-8deg)}to{opacity:1; transform:none}}
+@keyframes rise{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+body.intro-lock{overflow:hidden}
+
+/* --- the strip: a slow band of true statements, not decoration for its own sake --- */
+.strip{overflow:hidden; background:var(--ink); color:#f2e9dc; margin-block:var(--s6) 0; border-block:1px solid rgba(255,255,255,.08)}
+.strip-track{display:flex; gap:0; width:max-content; animation:slide 38s linear infinite}
+.strip-track span{display:inline-flex; align-items:center; gap:18px; padding:12px 22px; font-size:var(--t-s); white-space:nowrap}
+.strip-track span::after{content:"✦"; color:var(--gold); font-size:.8em}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* --- scroll motion: only for elements that carry it, and only when allowed --- */
+/* Nothing is hidden unless JS has confirmed it can reveal it again. If the
+   observer never runs, or JS is off, every section is simply visible. */
+html.motion .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s cubic-bezier(.2,.8,.2,1), transform .6s cubic-bezier(.2,.8,.2,1)}
+html.motion .reveal.in{opacity:1; transform:none}
+html.motion .reveal.d1{transition-delay:.06s}
+html.motion .reveal.d2{transition-delay:.12s}
+
+/* --- stronger graphic treatment --- */
+.hero h1{font-size:clamp(2rem,5.4vw,3.4rem); letter-spacing:-.01em}
+.hero-art{position:relative; border:0; border-radius:0}
+.hero-art::after{content:""; position:absolute; inset-block-start:14px; inset-inline-start:-14px; width:100%; height:100%;
+  border:2px solid var(--accent); border-radius:var(--r-l); z-index:-1}
+.hero-art img{border-radius:var(--r-l)}
+.hero-art{overflow:visible; background:transparent}
+.hero-art figure{margin:0; overflow:hidden; border-radius:var(--r-l); aspect-ratio:4/3; max-height:420px}
+.section-head{align-items:flex-end; border-block-end:2px solid var(--ink); padding-block-end:10px}
+.section-head h2{display:flex; align-items:baseline; gap:10px}
+.section-head h2 .num{font-size:var(--t-s); color:var(--accent); font-weight:700; letter-spacing:.06em}
+.card{transition:transform .25s ease, box-shadow .25s ease}
+.card:hover{transform:translateY(-3px); box-shadow:6px 6px 0 rgba(122,75,42,.16)}
+.card-media img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card-media img{transform:scale(1.05)}
+.btn-primary{box-shadow:3px 3px 0 rgba(20,17,14,.18)}
+.btn-primary:hover{transform:translateY(-2px)}
+
+@media(prefers-reduced-motion:reduce){
+  .bg i,.bg .rim,.strip-track,.intro-mark,.intro-name,.intro-line span,.intro-sub{animation:none!important}
+  html.motion .reveal{opacity:1!important; transform:none!important; transition:none!important}
+  .card:hover{transform:none}
+}
+
+/* small screens: keep the card buttons on one line, and drop the offset frame
+   (it costs space on a phone without adding anything) */
+@media(max-width:760px){
+  .hero-art::after{display:none}
+  .card .btn{font-size:var(--t-xs); padding-inline:10px; white-space:nowrap}
+  .card-actions{gap:6px}
+}

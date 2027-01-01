@@ -178,3 +178,44 @@
   renderGrid();
   renderCart();
 })();
+
+/* ---------------------------------------------------------------------------
+   13. Motion layer
+   - the intro plays once per session and never blocks the page for long
+   - sections reveal as they enter, and stay put if the browser asks for less
+   Both are additive: with JavaScript off the page is fully visible and usable.
+   --------------------------------------------------------------------------- */
+(function () {
+  const intro = document.getElementById("intro");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const seen = (() => { try { return sessionStorage.getItem("nawa:intro") === "1"; } catch (e) { return false; } })();
+
+  if (intro) {
+    if (calm || seen) {
+      intro.remove();
+    } else {
+      document.body.classList.add("intro-lock");
+      const out = () => {
+        intro.classList.add("done");
+        document.body.classList.remove("intro-lock");
+        try { sessionStorage.setItem("nawa:intro", "1"); } catch (e) {}
+        setTimeout(() => intro.remove(), 600);
+      };
+      setTimeout(out, 1150);
+      intro.addEventListener("click", out, { once: true });
+    }
+  }
+
+  const items = document.querySelectorAll(".reveal");
+  if (!items.length || calm || !("IntersectionObserver" in window)) return;
+  document.documentElement.classList.add("motion");
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  items.forEach(el => io.observe(el));
+  /* Fail-safe: anything still hidden after four seconds is shown anyway, so a
+     section can never be lost to a slow observer or a screenshot. */
+  setTimeout(() => items.forEach(el => el.classList.add("in")), 4000);
+})();

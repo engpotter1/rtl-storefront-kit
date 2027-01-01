@@ -13,6 +13,16 @@
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-in">
+    <div class="intro-mark">ن</div>
+    <div class="intro-name">متجر نَوى</div>
+    <div class="intro-line"><span></span></div>
+    <div class="intro-sub">قهوة محمّصة على دفعات صغيرة</div>
+  </div>
+</div>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i><span class="rim"></span></div>
+
 <div class="topbar">توصيل لكل المحافظات · <b>الدفع عند الاستلام</b> · الطلب على واتساب كمان</div>
 
 <header class="header">
@@ -36,7 +46,7 @@
   <!-- 2. hero -->
   <section class="hero wrap">
     <div class="hero-grid">
-      <div>
+      <div class="reveal">
         <h1>قهوة تُحضَّر على مهل، وأدوات تعيش معك سنين</h1>
         <p>محمصة صغيرة بتختار الحبة وتحمّصها على دفعات قليلة. اطلب، أكّد على واتساب، واستلم عند باب البيت.</p>
         <div class="hero-cta">
@@ -44,9 +54,17 @@
           <a class="btn btn-ghost" href="#how">إزاي تطلب؟</a>
         </div>
       </div>
-      <div class="hero-art"><img src="/hero.webp" width="700" height="700" alt="تحضير القهوة داخل المحمصة" fetchpriority="high"></div>
+      <div class="hero-art reveal d1"><figure><img src="/hero.webp" width="700" height="700" alt="تحضير القهوة داخل المحمصة" fetchpriority="high"></figure></div>
     </div>
   </section>
+
+
+  <div class="strip" aria-hidden="true">
+    <div class="strip-track">
+      <span>تحميص على دفعات صغيرة</span><span>توصيل لكل المحافظات</span><span>الدفع عند الاستلام</span><span>الطلب على واتساب</span>
+      <span>تحميص على دفعات صغيرة</span><span>توصيل لكل المحافظات</span><span>الدفع عند الاستلام</span><span>الطلب على واتساب</span>
+    </div>
+  </div>
 
   <!-- 3. chips -->
   <div class="wrap">
@@ -60,9 +78,9 @@
   </div>
 
   <!-- 4. product grid -->
-  <section class="section wrap" id="products" aria-labelledby="hp">
+  <section class="section wrap reveal" id="products" aria-labelledby="hp">
     <div class="section-head">
-      <h2 id="hp">المنتجات</h2>
+      <h2 id="hp"><span class="num">٠١</span> المنتجات</h2>
       <a href="#products">كل المنتجات</a>
     </div>
     <ul class="grid" id="grid"></ul>
@@ -70,8 +88,8 @@
   </section>
 
   <!-- 8. steps -->
-  <section class="section wrap" id="how" aria-labelledby="hh">
-    <div class="section-head"><h2 id="hh">إزاي تطلب</h2></div>
+  <section class="section wrap reveal" id="how" aria-labelledby="hh">
+    <div class="section-head"><h2 id="hh"><span class="num">٠٢</span> إزاي تطلب</h2></div>
     <div class="steps">
       <article class="step"><h3>اختار وحطّ في السلة</h3><p>السلة بتتحفظ في المتصفح، تقدر ترجع تكمل بعدين.</p></article>
       <article class="step"><h3>اكتب بياناتك</h3><p>الاسم والموبايل والعنوان، وأي ملاحظة تحب تضيفها.</p></article>
@@ -80,8 +98,8 @@
   </section>
 
   <!-- 7. order form -->
-  <section class="section wrap" id="order" aria-labelledby="ho">
-    <div class="section-head"><h2 id="ho">اطلب</h2></div>
+  <section class="section wrap reveal" id="order" aria-labelledby="ho">
+    <div class="section-head"><h2 id="ho"><span class="num">٠٣</span> اطلب</h2></div>
     <form class="form-grid" id="orderForm" novalidate>
       <label class="field"><span>الاسم بالكامل <b aria-hidden="true">*</b></span>
         <input name="name" type="text" autocomplete="name" required>
@@ -109,8 +127,8 @@
   </section>
 
   <!-- 9. faq -->
-  <section class="section wrap faq" id="faq" aria-labelledby="hf">
-    <div class="section-head"><h2 id="hf">أسئلة متكررة</h2></div>
+  <section class="section wrap faq reveal" id="faq" aria-labelledby="hf">
+    <div class="section-head"><h2 id="hf"><span class="num">٠٤</span> أسئلة متكررة</h2></div>
     <details><summary>الدفع إزاي؟</summary><p>الدفع عند الاستلام، أو فودافون كاش قبل الشحن لو تحب.</p></details>
     <details><summary>التوصيل بياخد قد إيه؟</summary><p>القاهرة والجيزة من يوم لتلاتة، وباقي المحافظات من تلاتة لخمسة أيام عمل.</p></details>
     <details><summary>أقدر أستبدل؟</summary><p>لو المنتج وصلك تالف أو مش زي الوصف، كلّمنا على واتساب في أول ٤٨ ساعة.</p></details>
