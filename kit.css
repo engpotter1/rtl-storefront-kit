@@ -271,3 +271,6 @@ html.motion .reveal.d2{transition-delay:.12s}
   .card .btn{font-size:var(--t-xs); padding-inline:10px; white-space:nowrap}
   .card-actions{gap:6px}
 }
+
+/* desktop: the nav is hidden on phones to keep the header to one row */
+@media(min-width:820px){.nav{display:flex}}
