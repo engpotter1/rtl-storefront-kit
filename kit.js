@@ -4,14 +4,14 @@
 
   /* Sample catalogue. Replace with your own data or a fetch() to your backend. */
   const PRODUCTS = [
-    {id:"b1", name:"حبوب إثيوبيا ٢٥٠ جم", price:240, cat:"beans", desc:"تحميص فاتح، نوتة ياسمين وخوخ. تطحن قبل التحضير بيوم.", img:"/b1.webp"},
-    {id:"b2", name:"حبوب كولومبيا ٢٥٠ جم", price:210, cat:"beans", desc:"تحميص وسط، كراميل ولوز. مناسبة للفلتر والاسبريسو.", img:"/b2.webp"},
-    {id:"b3", name:"حبوب بيتش ميكس ١ كجم", price:620, cat:"beans", desc:"خلطة المحمصة للاستخدام اليومي، تحميص وسط غامق.", img:"/b3.webp"},
-    {id:"d1", name:"في إي ٦٠ ورقي", price:180, cat:"brew", desc:"قمع تحضير بمقاس ٠١، مع ٤٠ فلتر ورقي.", img:"/d1.webp"},
-    {id:"d2", name:"مطحنة يدوية ستانلس", price:850, cat:"brew", desc:"ترس ستانلس، درجة طحن قابلة للتعديل من الفلتر للتركي.", img:"/d2.webp"},
-    {id:"d3", name:"كِتّل ٦٠٠ مل", price:540, cat:"brew", desc:"ستانلس مزدوج الجدار، بيحفظ الحرارة ساعتين.", img:"/d3.webp"},
-    {id:"c1", name:"كوب سيراميك ٢٥٠ مل", price:190, cat:"cups", desc:"سيراميك مصقول، آمن في غسالة الأطباق.", img:"/c1.webp"},
-    {id:"c2", name:"طقم أكواب زجاج مزدوج", price:320, cat:"cups", desc:"طقم من كوبين، زجاج بوروسيليكات مزدوج الجدار.", img:"/c2.webp"},
+    {id:"b1", name:"حبوب إثيوبيا ٢٥٠ جم", price:240, cat:"beans", desc:"تحميص فاتح، نوتة ياسمين وخوخ. تطحن قبل التحضير بيوم.", img:"b1.webp"},
+    {id:"b2", name:"حبوب كولومبيا ٢٥٠ جم", price:210, cat:"beans", desc:"تحميص وسط، كراميل ولوز. مناسبة للفلتر والاسبريسو.", img:"b2.webp"},
+    {id:"b3", name:"حبوب بيتش ميكس ١ كجم", price:620, cat:"beans", desc:"خلطة المحمصة للاستخدام اليومي، تحميص وسط غامق.", img:"b3.webp"},
+    {id:"d1", name:"في إي ٦٠ ورقي", price:180, cat:"brew", desc:"قمع تحضير بمقاس ٠١، مع ٤٠ فلتر ورقي.", img:"d1.webp"},
+    {id:"d2", name:"مطحنة يدوية ستانلس", price:850, cat:"brew", desc:"ترس ستانلس، درجة طحن قابلة للتعديل من الفلتر للتركي.", img:"d2.webp"},
+    {id:"d3", name:"كِتّل ٦٠٠ مل", price:540, cat:"brew", desc:"ستانلس مزدوج الجدار، بيحفظ الحرارة ساعتين.", img:"d3.webp"},
+    {id:"c1", name:"كوب سيراميك ٢٥٠ مل", price:190, cat:"cups", desc:"سيراميك مصقول، آمن في غسالة الأطباق.", img:"c1.webp"},
+    {id:"c2", name:"طقم أكواب زجاج مزدوج", price:320, cat:"cups", desc:"طقم من كوبين، زجاج بوروسيليكات مزدوج الجدار.", img:"c2.webp"},
   ];
 
   const fmt = new Intl.NumberFormat("ar-EG", {minimumFractionDigits:2, maximumFractionDigits:2});

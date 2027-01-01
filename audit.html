@@ -64,10 +64,11 @@ footer{color:var(--muted);font-size:.82rem;padding-block:28px 40px}
   <a href="mailto:engpotter1@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%A8%D9%86%D8%A7%D8%A1%20%D9%85%D8%AA%D8%AC%D8%B1" id="buy">ابعت لنا رابط متجرك</a>
 </div>
 
-<footer>الفحص أداة ثابتة: بيقرا HTML والـ CSS. مش بيقيس الشكل النهائي على الشاشة، ولا بيكشف مشاكل جاية من JavaScript.<p style="margin-top:14px;font-size:.78rem;opacity:.75"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/credits.html">Photo credits</a> · <a href="mailto:engpotter1@gmail.com">engpotter1@gmail.com</a></p>
+<footer>الفحص أداة ثابتة: بيقرا HTML والـ CSS. مش بيقيس الشكل النهائي على الشاشة، ولا بيكشف مشاكل جاية من JavaScript.<p style="margin-top:14px;font-size:.78rem;opacity:.75"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="credits.html">Photo credits</a> · <a href="mailto:engpotter1@gmail.com">engpotter1@gmail.com</a></p>
 </footer>
 </div>
 
+<script src="audit-client.js"></script>
 <script>
 const f = document.getElementById("f"), u = document.getElementById("u"),
       go = document.getElementById("go"), out = document.getElementById("out"), cta = document.getElementById("cta");
@@ -80,9 +81,7 @@ async function run() {
   go.disabled = true; go.textContent = "بيفحص…";
   out.hidden = false; out.innerHTML = '<div class="card">بنقرا الصفحة…</div>';
   try {
-    const r = await fetch("/api/audit?url=" + encodeURIComponent(url));
-    const j = await r.json();
-    if (!j.ok) throw new Error(j.error || "فشل الفحص");
+    const j = await window.runAudit(url);
     const low = j.score < 70;
     out.innerHTML = `
       <div class="card">
