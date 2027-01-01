@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متجر نَوى — قهوة وأدوات تحضير (نموذج من حزمة RTL Storefront Kit)</title>
+<meta name="description" content="نموذج متجر عربي مبني من اليمين لليسار: شبكة منتجات، سلة، فورم طلب، صفحة دفع، وكل تفاصيل الاتجاه العربي. محتوى تجريبي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/kit.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<div class="topbar">توصيل لكل المحافظات · <b>الدفع عند الاستلام</b> · الطلب على واتساب كمان</div>
+
+<header class="header">
+  <div class="wrap header-in">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true">ن</span> متجر نَوى</a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#products">المنتجات</a>
+      <a href="#how">إزاي تطلب</a>
+      <a href="#faq">أسئلة</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-open="cart" aria-label="السلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6h15l-1.6 9H7.5L6 6Z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 2. hero -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <h1>قهوة تُحضَّر على مهل، وأدوات تعيش معك سنين</h1>
+        <p>محمصة صغيرة بتختار الحبة وتحمّصها على دفعات قليلة. اطلب، أكّد على واتساب، واستلم عند باب البيت.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#products">اتفرج على المنتجات</a>
+          <a class="btn btn-ghost" href="#how">إزاي تطلب؟</a>
+        </div>
+      </div>
+      <div class="hero-art"><img src="/hero.webp" width="700" height="700" alt="تحضير القهوة داخل المحمصة" fetchpriority="high"></div>
+    </div>
+  </section>
+
+  <!-- 3. chips -->
+  <div class="wrap">
+    <div class="chips" id="chips" role="group" aria-label="تصفية المنتجات">
+      <button class="chip" type="button" aria-pressed="true" data-cat="all">كل المنتجات</button>
+      <button class="chip" type="button" aria-pressed="false" data-cat="beans">حبوب</button>
+      <button class="chip" type="button" aria-pressed="false" data-cat="brew">أدوات تحضير</button>
+      <button class="chip" type="button" aria-pressed="false" data-cat="cups">أكواب</button>
+      <button class="chip" type="button" aria-pressed="false" data-cat="gift">هدايا</button>
+    </div>
+  </div>
+
+  <!-- 4. product grid -->
+  <section class="section wrap" id="products" aria-labelledby="hp">
+    <div class="section-head">
+      <h2 id="hp">المنتجات</h2>
+      <a href="#products">كل المنتجات</a>
+    </div>
+    <ul class="grid" id="grid"></ul>
+    <div class="empty" id="empty" hidden>مفيش منتجات في القسم ده دلوقتي.</div>
+  </section>
+
+  <!-- 8. steps -->
+  <section class="section wrap" id="how" aria-labelledby="hh">
+    <div class="section-head"><h2 id="hh">إزاي تطلب</h2></div>
+    <div class="steps">
+      <article class="step"><h3>اختار وحطّ في السلة</h3><p>السلة بتتحفظ في المتصفح، تقدر ترجع تكمل بعدين.</p></article>
+      <article class="step"><h3>اكتب بياناتك</h3><p>الاسم والموبايل والعنوان، وأي ملاحظة تحب تضيفها.</p></article>
+      <article class="step"><h3>أكّد على واتساب</h3><p>بنبعتلك رسالة تأكيد بالطلب والإجمالي قبل الشحن.</p></article>
+    </div>
+  </section>
+
+  <!-- 7. order form -->
+  <section class="section wrap" id="order" aria-labelledby="ho">
+    <div class="section-head"><h2 id="ho">اطلب</h2></div>
+    <form class="form-grid" id="orderForm" novalidate>
+      <label class="field"><span>الاسم بالكامل <b aria-hidden="true">*</b></span>
+        <input name="name" type="text" autocomplete="name" required>
+      </label>
+      <label class="field"><span>رقم الموبايل <b aria-hidden="true">*</b></span>
+        <input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+        <span class="hint">11 رقم، يبدأ بـ 010 أو 011 أو 012 أو 015</span>
+      </label>
+      <label class="field"><span>المحافظة <b aria-hidden="true">*</b></span>
+        <select name="gov" required>
+          <option value="">اختار المحافظة</option>
+          <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>المنوفية</option><option>أسيوط</option>
+        </select>
+      </label>
+      <label class="field"><span>الحي / المركز</span><input name="area" type="text"></label>
+      <label class="field full"><span>العنوان بالتفصيل <b aria-hidden="true">*</b></span>
+        <textarea name="address" required placeholder="الشارع، رقم العمارة، الدور، وعلامة مميزة"></textarea>
+      </label>
+      <label class="field full"><span>ملاحظة (اختياري)</span><textarea name="note"></textarea></label>
+      <div class="full">
+        <button class="btn btn-primary" type="submit">ابعت الطلب</button>
+        <p class="form-note" id="formNote">الإجمالي الحالي: <span class="money" id="formTotal">0.00 ج.م</span></p>
+      </div>
+    </form>
+  </section>
+
+  <!-- 9. faq -->
+  <section class="section wrap faq" id="faq" aria-labelledby="hf">
+    <div class="section-head"><h2 id="hf">أسئلة متكررة</h2></div>
+    <details><summary>الدفع إزاي؟</summary><p>الدفع عند الاستلام، أو فودافون كاش قبل الشحن لو تحب.</p></details>
+    <details><summary>التوصيل بياخد قد إيه؟</summary><p>القاهرة والجيزة من يوم لتلاتة، وباقي المحافظات من تلاتة لخمسة أيام عمل.</p></details>
+    <details><summary>أقدر أستبدل؟</summary><p>لو المنتج وصلك تالف أو مش زي الوصف، كلّمنا على واتساب في أول ٤٨ ساعة.</p></details>
+  </section>
+</main>
+
+<!-- 10. footer -->
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h3>متجر نَوى</h3>
+      <p class="muted" style="color:#c9bfb2">محمصة صغيرة في القاهرة. المحتوى هنا نموذج من الحزمة، مش متجر شغّال.</p>
+    </div>
+    <div><h3>روابط</h3><ul><li><a href="#products">المنتجات</a></li><li><a href="#how">إزاي تطلب</a></li><li><a href="#faq">أسئلة</a></li></ul></div>
+    <div><h3>تواصل</h3><ul><li><span class="phone">01xxxxxxxxx</span></li><li>واتساب</li><li>القاهرة، مصر</li></ul></div>
+  </div>
+  <div class="wrap legal">نموذج من RTL Storefront Kit — استبدل النصوص والصور ببياناتك. الصور من ويكيميديا كومنز برخصة حرة، التفاصيل في <a href="/credits.html">docs/CREDITS.md</a>.</div>
+</footer>
+
+<!-- 11. sticky bar -->
+<div class="sticky-bar">
+  <button class="btn btn-ghost" type="button" data-open="cart">السلة (<span id="cartCount2">0</span>)</button>
+  <a class="btn btn-primary" href="#order">اطلب دلوقتي</a>
+</div>
+
+<!-- 5. quick view sheet -->
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="quick" role="dialog" aria-modal="true" aria-labelledby="quickTitle" hidden>
+  <div class="sheet-head"><h2 id="quickTitle">تفاصيل المنتج</h2><button class="close-x" type="button" data-close aria-label="إغلاق">✕</button></div>
+  <div class="sheet-body" id="quickBody"></div>
+</aside>
+
+<!-- 6. cart sheet -->
+<aside class="sheet" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" hidden>
+  <div class="sheet-head"><h2 id="cartTitle">السلة</h2><button class="close-x" type="button" data-close aria-label="إغلاق">✕</button></div>
+  <div class="sheet-body" id="cartBody"></div>
+  <div class="cart-foot">
+    <div class="row-between"><span>الإجمالي</span><b class="money" id="cartTotal">0.00 ج.م</b></div>
+    <p class="muted">الشحن بيتحدد حسب المحافظة قبل التأكيد.</p>
+    <a class="btn btn-primary" href="#order" data-close>كمّل الطلب</a>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/kit.js"></script>
+</body>
+</html>
