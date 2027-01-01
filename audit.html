@@ -101,7 +101,13 @@ async function run() {
       <p class="hint">${esc(j.note)} فحصنا ${j.stylesheets || 0} ملف ستايل خارجي.</p>`;
     cta.hidden = false;
   } catch (err) {
-    out.innerHTML = `<div class="card"><p class="err">${esc(err.message)}</p><p class="hint">اتأكد إن الرابط شغّال وإن الصفحة مش محتاجة تسجيل دخول.</p></div>`;
+    const m = String(err.message || "");
+    const friendly = /quota/i.test(m)
+      ? "خدمة القراءة وصلت حدّها اليومي المجاني. جرّب تاني بعد الساعة ٢ بالليل، أو ابعت لنا الرابط وإحنا نبعته لك."
+      : /429/.test(m)
+        ? "الخدمة مزحومة دلوقتي. استنى دقيقة وجرّب تاني."
+        : m;
+    out.innerHTML = `<div class="card"><p class="err">${esc(friendly)}</p><p class="hint">اتأكد إن الرابط شغّال وإن الصفحة مش محتاجة تسجيل دخول.</p></div>`;
   } finally {
     go.disabled = false; go.textContent = "افحص صفحة تانية";
   }
