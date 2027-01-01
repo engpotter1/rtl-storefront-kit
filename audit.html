@@ -59,9 +59,9 @@ footer{color:var(--muted);font-size:.82rem;padding-block:28px 40px}
 <div id="out" hidden></div>
 
 <div class="cta" id="cta" hidden>
-  <h3>عايز الكود الجاهز بدل ما تصلّح كل نقطة بنفسك؟</h3>
-  <p class="lead" style="margin:0">حزمة RTL Storefront Kit: ١٢ قسم متجر عربي، سلة، فورم طلب، وقائمة الفحص كاملة — ٢٩ دولار، تحميل فوري.</p>
-  <a href="#" id="buy">شوف الحزمة</a>
+  <h3>عايز حد يظبّط المتجر بدل ما تصلّح كل نقطة بنفسك؟</h3>
+  <p class="lead" style="margin:0">الفحص مجاني ويفضل مجاني. لو عايز المتجر نفسه: إحنا بنبنيه لك بمحتواك وصورك وأسعارك، ونسلّمه لك شغّال على عنوانك. الدفع كاش في مصر عن طريق فودافون كاش — بدون بطاقة وبدون حساب بنكي.</p>
+  <a href="mailto:engpotter1@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%A8%D9%86%D8%A7%D8%A1%20%D9%85%D8%AA%D8%AC%D8%B1" id="buy">ابعت لنا رابط متجرك</a>
 </div>
 
 <footer>الفحص أداة ثابتة: بيقرا HTML والـ CSS. مش بيقيس الشكل النهائي على الشاشة، ولا بيكشف مشاكل جاية من JavaScript.<p style="margin-top:14px;font-size:.78rem;opacity:.75"><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/credits.html">Photo credits</a> · <a href="mailto:engpotter1@gmail.com">engpotter1@gmail.com</a></p>
@@ -74,8 +74,7 @@ const f = document.getElementById("f"), u = document.getElementById("u"),
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-f.addEventListener("submit", async e => {
-  e.preventDefault();
+async function run() {
   let url = u.value.trim();
   if (!/^https?:\/\//i.test(url)) url = "https://" + url;
   go.disabled = true; go.textContent = "بيفحص…";
@@ -107,7 +106,18 @@ f.addEventListener("submit", async e => {
   } finally {
     go.disabled = false; go.textContent = "افحص صفحة تانية";
   }
-});
+}
+
+f.addEventListener("submit", e => { e.preventDefault(); run(); });
+
+/* Opening /audit.html?url=raneen.com fills the field and runs it, so a link can
+   be sent to a shop owner and they see their own score without typing. */
+(function () {
+  const q = new URLSearchParams(location.search).get("url");
+  if (!q) return;
+  u.value = q;
+  run();
+})();
 </script>
 </body>
 </html>
