@@ -14,7 +14,11 @@
     {id:"c2", name:"طقم أكواب زجاج مزدوج", price:320, cat:"cups", desc:"طقم من كوبين، زجاج بوروسيليكات مزدوج الجدار.", img:"c2.webp"},
   ];
 
-  const fmt = new Intl.NumberFormat("ar-EG", {minimumFractionDigits:2, maximumFractionDigits:2});
+  /* Some old Android WebViews throw on an Arabic locale; the shop must still render. */
+  const fmt = (() => {
+    try { return new Intl.NumberFormat("ar-EG", {minimumFractionDigits:2, maximumFractionDigits:2}); }
+    catch (e) { return { format: n => Number(n).toFixed(2) }; }
+  })();
   const money = n => fmt.format(n) + " ج.م";
 
   const $ = s => document.querySelector(s);
